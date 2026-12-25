@@ -5,6 +5,20 @@ resource "azurerm_network_security_group" "nsg" {
   tags                = var.tags
 }
 
+resource "azurerm_network_security_rule" "allow_http" {
+  name                        = "allow-http-https"
+  resource_group_name         = var.resource_group_name
+  network_security_group_name = azurerm_network_security_group.nsg.name
+  priority                    = 100
+  direction                   = "Inbound"
+  access                      = "Allow"
+  protocol                    = "Tcp"
+  source_port_range           = "*"
+  destination_port_ranges     = ["80", "443"]
+  source_address_prefixes     = var.allowed_ip_ranges
+  destination_address_prefix  = "*"
+}
+
 resource "azurerm_virtual_network" "vnet" {
   name                = "vn-${var.name_prefix}"
   location            = var.location

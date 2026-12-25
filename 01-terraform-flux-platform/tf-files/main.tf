@@ -13,6 +13,7 @@ module "network" {
   location            = var.location
   resource_group_name = azurerm_resource_group.rg.name
   tags                = local.common_tags
+  allowed_ip_ranges   = local.api_authorized_ip_ranges
   name_prefix         = var.name_prefix
   address_space       = var.address_space
   subnet_prefix       = var.subnet_prefix

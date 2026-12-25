@@ -10,6 +10,10 @@ variable "tags" {
   type = map(string)
 }
 
+variable "allowed_ip_ranges" {
+  type = list(string)
+}
+
 variable "name_prefix" {
   type = string
 }
