@@ -63,12 +63,20 @@ tfstate.auto.tfvars
 # exclude other files
 *.bak
 *.zip
-# terraform.tfvars
+*.tfvars
+# !dev.tfvars
+# !uat.tfvars
+# !prd.tfvars
+*.tfvars.json
 00-tf-backend/*
 *.ps1
 *.pub
 git-commit-push.sh
 git-latest-update.sh
+plan.sh
+apply.sh
+destroy.sh
+tf-common.sh
 create-tf-files.*
 *.env
 .env

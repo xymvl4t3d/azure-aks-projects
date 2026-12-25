@@ -7,6 +7,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-25
+
+### Added
+
+- Lab 1 Terraform creates the network and the AKS cluster:
+  - `modules/network`: VNet, node subnet, NSG and the subnet/NSG association; outputs `subnet_id`, `vnet_id`, `vnet_name` and `nsg_id`.
+  - `modules/aks`: user-assigned identity, Network Contributor role assignment on the subnet, and the Free-tier cluster with OIDC issuer, workload identity, Azure CNI Overlay with Cilium and manual node provisioning.
+  - `api_server_access_profile.authorized_ip_ranges` limits the API server to the operator's public IP, detected with the `hashicorp/http` data source (`https://api.ipify.org`) or set explicitly with `api_authorized_ip_ranges`.
+  - Service CIDR `172.16.0.0/16` and DNS service IP `172.16.0.10` to avoid overlapping the VNet address space.
+- Terraform variables for `owner`, `expires`, `name_prefix`, `address_space`, `subnet_prefix`, `node_vm_size`, `api_authorized_ip_ranges` and `dns_prefix` (derived from the subscription id when unset); resource tags built from these values.
+
+### Changed
+
+- Lab 1 folder renamed from `01-terraform–flux-platform` to `01-terraform-flux-platform`.
+- Lab 1 Terraform restructured from the flat `00-provider.tf` ... `05-output.tf` layout into a root (`provider.tf`, `main.tf`, `variables.tf`, `local.tf`, `output.tf`, `dev.tfvars`) with `modules/`.
+- Node VM size is a `dev.tfvars` value (`Standard_FX2ms_v2`): AKS rejects B-series VMs for system node pools, and Free Trial subscriptions get a restricted AKS VM-size allow-list.
+- `README.md` updated for the new folder name and layout.
+
+### Removed
+
+- Flat `00-provider.tf` ... `05-output.tf` Terraform files.
+
 ## [0.1.0] - 2026-12-21
 
 ### Added
@@ -22,5 +44,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - 07 AKS Automatic evaluation
 - Terraform scaffold for lab 1 (`01-terraform–flux-platform/tf-files`): azurerm provider 5.16.0, `azurerm` backend on Azure Blob Storage (`rg-tfstate`, container `tfstate`, key `p1/terraform.tfstate`, Entra ID auth), `location` variable, and `dev.tfvars` set to `southeastasia`.
 
-[Unreleased]: https://github.com/xymvl4t3d/azure-aks-projects/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/xymvl4t3d/azure-aks-projects/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/xymvl4t3d/azure-aks-projects/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/xymvl4t3d/azure-aks-projects/releases/tag/v0.1.0
